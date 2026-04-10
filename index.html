@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给瑜珂的专属跳动爱心</title>
+    <style>
+        /* 基础样式：黑底+等宽字体，还原控制台效果 */
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 20px;
+            font-family: "Courier New", monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* 核心：跳动+渐变色动画 */
+        pre {
+            font-size: 10px;
+            line-height: 1;
+            white-space: pre;
+            /* 渐变色文字（红→粉→紫循环） */
+            background: linear-gradient(45deg, #ff0000, #ff66b2, #9933ff, #ff0000);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            /* 跳动动画 */
+            animation: 
+                gradientShift 3s ease infinite,  /* 渐变色流动 */
+                heartBeat 1.5s ease-in-out infinite; /* 爱心跳动 */
+            transform-origin: center;
+        }
+
+        /* 文案样式：单独控制，不随爱心跳动 */
+        .text {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #ff66b2;
+            text-align: center;
+            /* 文案呼吸动画 */
+            animation: textFade 2s ease-in-out infinite alternate;
+        }
+
+        /* 渐变色流动动画 */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 爱心跳动动画（模拟心跳） */
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* 文案呼吸动画 */
+        @keyframes textFade {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <pre id="loveCanvas"></pre>
+    <div class="text">
+        祝瑜珂宝宝<br>
+        天天开心，这个爱心是我给你的专属浪漫
+    </div>
+
+    <script>
+        // 1:1还原C语言爱心逻辑，生成爱心图案
+        function drawHeart() {
+            const canvas = document.getElementById("loveCanvas");
+            let heartStr = "";
+
+            // 双重循环遍历坐标，和原C代码逻辑完全一致
+            for (let y = 1.5; y > -1.5; y -= 0.1) {
+                for (let x = -1.5; x < 1.5; x += 0.05) {
+                    // 经典爱心公式：(x²+y²-1)³ - x²y³ ≤ 0
+                    const a = x * x + y * y - 1;
+                    heartStr += (a * a * a - x * x * y * y * y <= 0) ? "*" : " ";
+                }
+                heartStr += "\n";
+            }
+
+            // 渲染爱心到页面
+            canvas.innerText = heartStr;
+        }
+
+        // 页面加载完成后自动生成爱心
+        window.onload = drawHeart;
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给瑜珂的专属跳动爱心</title>
+    <style>
+        /* 基础样式：黑底+等宽字体，还原控制台效果 */
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 20px;
+            font-family: "Courier New", monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* 核心：跳动+渐变色动画 */
+        pre {
+            font-size: 10px;
+            line-height: 1;
+            white-space: pre;
+            /* 渐变色文字（红→粉→紫循环） */
+            background: linear-gradient(45deg, #ff0000, #ff66b2, #9933ff, #ff0000);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            /* 跳动动画 */
+            animation: 
+                gradientShift 3s ease infinite,  /* 渐变色流动 */
+                heartBeat 1.5s ease-in-out infinite; /* 爱心跳动 */
+            transform-origin: center;
+        }
+
+        /* 文案样式：单独控制，不随爱心跳动 */
+        .text {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #ff66b2;
+            text-align: center;
+            /* 文案呼吸动画 */
+            animation: textFade 2s ease-in-out infinite alternate;
+        }
+
+        /* 渐变色流动动画 */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 爱心跳动动画（模拟心跳） */
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* 文案呼吸动画 */
+        @keyframes textFade {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <pre id="loveCanvas"></pre>
+    <div class="text">
+        祝瑜珂宝宝<br>
+        天天开心，这个爱心是我给你的专属浪漫
+    </div>
+
+    <script>
+        // 1:1还原C语言爱心逻辑，生成爱心图案
+        function drawHeart() {
+            const canvas = document.getElementById("loveCanvas");
+            let heartStr = "";
+
+            // 双重循环遍历坐标，和原C代码逻辑完全一致
+            for (let y = 1.5; y > -1.5; y -= 0.1) {
+                for (let x = -1.5; x < 1.5; x += 0.05) {
+                    // 经典爱心公式：(x²+y²-1)³ - x²y³ ≤ 0
+                    const a = x * x + y * y - 1;
+                    heartStr += (a * a * a - x * x * y * y * y <= 0) ? "*" : " ";
+                }
+                heartStr += "\n";
+            }
+
+            // 渲染爱心到页面
+            canvas.innerText = heartStr;
+        }
+
+        // 页面加载完成后自动生成爱心
+        window.onload = drawHeart;
+    </script>
+</body>
+</html>
